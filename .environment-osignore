@@ -1,0 +1,26 @@
+# Environment OS ignore rules (gitignore-style subset)
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/id_rsa
+**/id_ed25519
+**/secrets/**
+**/credentials/**
+**/node_modules/**
+**/vendor/**
+**/.git/**
+**/.next/**
+**/dist/**
+**/build/**
+**/coverage/**
+**/.turbo/**
+**/.venv/**
+**/venv/**
+**/__pycache__/**
+**/target/**
+**/.idea/**
+**/.vscode/**

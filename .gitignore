@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+*.log
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+coverage.out
+coverage.html
+/build/
+/dist/
+node_modules/
+
+# Local build output
+/bin/

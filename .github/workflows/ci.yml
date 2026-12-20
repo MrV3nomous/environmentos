@@ -1,0 +1,48 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: true
+      - name: Install Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: Run tests (Linux WebKit2GTK 4.1)
+        if: runner.os == 'Linux'
+        run: go test -tags webkit2_41 ./...
+      - name: Run tests
+        if: runner.os != 'Linux'
+        run: go test ./...
+      - name: Build CLI
+        run: go build ./cmd/environment-os
+      - name: Vet (Linux WebKit2GTK 4.1)
+        if: runner.os == 'Linux'
+        run: go vet -tags webkit2_41 ./...
+      - name: Vet
+        if: runner.os != 'Linux'
+        run: go vet ./...
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.10.1
+      - name: Build desktop (Linux WebKit2GTK 4.1)
+        if: runner.os == 'Linux'
+        working-directory: cmd/environment-os-desktop
+        run: wails build -tags webkit2_41
+      - name: Build desktop
+        if: runner.os != 'Linux'
+        working-directory: cmd/environment-os-desktop
+        run: wails build

@@ -1,0 +1,123 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: true
+      - name: Install Linux desktop dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: Run complete test suite
+        run: go test -tags webkit2_41 ./...
+      - name: Static analysis
+        run: go vet -tags webkit2_41 ./...
+  cli:
+    needs: verify
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            goos: linux
+            goarch: amd64
+            ext: ''
+          - os: ubuntu-latest
+            goos: linux
+            goarch: arm64
+            ext: ''
+          - os: windows-latest
+            goos: windows
+            goarch: amd64
+            ext: '.exe'
+          - os: macos-latest
+            goos: darwin
+            goarch: amd64
+            ext: ''
+          - os: macos-latest
+            goos: darwin
+            goarch: arm64
+            ext: ''
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: true
+      - name: Build CLI
+        shell: bash
+        run: |
+          mkdir -p dist
+          GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o dist/environment-os${{ matrix.ext }} ./cmd/environment-os
+      - uses: actions/upload-artifact@v4
+        with:
+          name: environment-os-cli-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/environment-os${{ matrix.ext }}
+  desktop:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux/amd64
+            artifact: linux-amd64
+          - os: windows-latest
+            platform: windows/amd64
+            artifact: windows-amd64
+          - os: macos-latest
+            platform: darwin/amd64
+            artifact: darwin-amd64
+          - os: macos-latest
+            platform: darwin/arm64
+            artifact: darwin-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: true
+      - name: Install Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.10.1
+      - name: Build desktop (Linux WebKit2GTK 4.1)
+        if: runner.os == 'Linux'
+        working-directory: cmd/environment-os-desktop
+        run: wails build -platform ${{ matrix.platform }} -tags webkit2_41
+      - name: Build desktop
+        if: runner.os != 'Linux'
+        working-directory: cmd/environment-os-desktop
+        run: wails build -platform ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: environment-os-desktop-${{ matrix.artifact }}
+          path: cmd/environment-os-desktop/build/bin/**
+          if-no-files-found: error
+  publish:
+    needs: [cli, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Package artifacts
+        run: |
+          mkdir -p release
+          cd artifacts
+          for d in */; do zip -r "../release/${d%/}.zip" "$d"; done
+          cd ../release
+          sha256sum *.zip > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release/*
