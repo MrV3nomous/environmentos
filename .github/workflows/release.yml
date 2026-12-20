@@ -8,8 +8,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.23.x'
           cache: true
@@ -46,8 +46,8 @@ jobs:
             ext: ''
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.23.x'
           cache: true
@@ -56,7 +56,7 @@ jobs:
         run: |
           mkdir -p dist
           GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o dist/environment-os${{ matrix.ext }} ./cmd/environment-os
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: environment-os-cli-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/environment-os${{ matrix.ext }}
@@ -80,8 +80,8 @@ jobs:
             artifact: darwin-arm64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.23.x'
           cache: true
@@ -98,7 +98,7 @@ jobs:
         if: runner.os != 'Linux'
         working-directory: cmd/environment-os-desktop
         run: wails build -platform ${{ matrix.platform }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: environment-os-desktop-${{ matrix.artifact }}
           path: cmd/environment-os-desktop/build/bin/**
@@ -107,7 +107,7 @@ jobs:
     needs: [cli, desktop]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           path: artifacts
       - name: Package artifacts
@@ -117,7 +117,7 @@ jobs:
           for d in */; do zip -r "../release/${d%/}.zip" "$d"; done
           cd ../release
           sha256sum *.zip > SHA256SUMS.txt
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           generate_release_notes: true
           files: release/*
