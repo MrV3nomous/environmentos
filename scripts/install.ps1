@@ -1,5 +1,5 @@
 param(
-  [string]$Repository = "MrV3nomous/environment-os",
+  [string]$Repository = "MrV3nomous/environmentos",
   [string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA "EnvironmentOS\bin")
 )
 $ErrorActionPreference = "Stop"

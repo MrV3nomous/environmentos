@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-REPOSITORY="${ENVOS_REPOSITORY:-MrV3nomous/environment-os}"
+REPOSITORY="${ENVOS_REPOSITORY:-MrV3nomous/environmentos}"
 INSTALL_DIR="${ENVOS_INSTALL_DIR:-$HOME/.local/bin}"
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
 ARCH="$(uname -m)"
