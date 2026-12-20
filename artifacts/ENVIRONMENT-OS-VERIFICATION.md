@@ -1,14 +1,14 @@
-﻿# Environment OS — Unified V1 Verification Report
+# Environment OS — Unified V1 Verification Report
 
 - **Overall result:** PASS WITH LIMITATIONS
 - **Started:** 2026-12-21 01:23:52 +05:30
 - **Finished:** 2026-12-21 01:24:20 +05:30
 - **Duration:** 28.3 seconds
-- **Machine:** SOUMIK / Microsoft Windows NT 10.0.26300.0
+- **Machine:** Windows (hostname and machine-specific build details omitted)
 - **PowerShell:** 5.1.26100.9818
 - **Go:** go version go1.26.4 windows/amd64
 - **Git:** git version 2.45.1.windows.1
-- **Project:** D:\projects\environmentos
+- **Project:** Local checkout (path omitted)
 
 ## Summary
 
@@ -192,12 +192,7 @@ Registered environmentos (c026c48cb8bbece2)
 
 ### MCP protocol exchange
 
-```text
-{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"tools":{"listChanged":false}},"protocolVersion":"2024-11-05","serverInfo":{"name":"environment-os","version":"1.0.0"}}}
-{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Get the registered project status, index counts, Git state and recent activity.","inputSchema":{"properties":{"project_id":{"description":"Project ID or absolute path; optional when one project is registered.","type":"string"}},"required":[],"type":"object"},"name":"project_status"},{"description":"Search the current local project index and return evidence-backed file snippets.","inputSchema":{"properties":{"limit":{"description":"Maximum results, 1-30.","type":"integer"},"project_id":{"description":"Optional project ID or path.","type":"string"},"query":{"description":"The developer's question or search terms.","type":"string"}},"required":["query"],"type":"object"},"name":"project_search"},{"description":"Compile a compact project context package with fresh source evidence, revision and relevant engineering memories.","inputSchema":{"properties":{"limit":{"description":"Maximum source files, 1-12.","type":"integer"},"project_id":{"description":"Optional project ID or path.","type":"string"},"query":{"description":"The task or question to prepare context for.","type":"string"}},"required":["query"],"type":"object"},"name":"build_context"},{"description":"Record an engineering decision, constraint, lesson or unresolved question. Agent-created memory is marked proposed until a human confirms it.","inputSchema":{"properties":{"content":{"description":"Detailed knowledge to remember.","type":"string"},"kind":{"description":"decision, constraint, convention, lesson, unresolved, architecture.","type":"string"},"project_id":{"description":"Optional project ID or path.","type":"string"},"title":{"description":"Short title.","type":"string"}},"required":["title","content"],"type":"object"},"name":"add_memory"},{"description":"Retrieve persistent project engineering memories.","inputSchema":{"properties":{"limit":{"description":"Maximum results.","type":"integer"},"project_id":{"description":"Optional project ID or path.","type":"string"},"query":{"description":"Optional search query.","type":"string"}},"required":[],"type":"object"},"name":"list_memories"},{"description":"Analyse uncommitted Git changes and identify recorded importers, likely tests and relevant memories. Results are heuristic.","inputSchema":{"properties":{"project_id":{"description":"Optional project ID or path.","type":"string"}},"required":[],"type":"object"},"name":"change_impact"},{"description":"Read the recorded development timeline.","inputSchema":{"properties":{"limit":{"description":"Maximum events.","type":"integer"},"project_id":{"description":"Optional project ID or path.","type":"string"}},"required":[],"type":"object"},"name":"project_timeline"},{"description":"Check configured read-only GitHub, PostgreSQL, Docker and Supabase integrations.","inputSchema":{"properties":{"project_id":{"description":"Optional project ID or path.","type":"string"}},"required":[],"type":"object"},"name":"check_integrations"},{"description":"Reconstruct recorded project context at a Git commit. Does not restore external runtime systems.","inputSchema":{"properties":{"project_id":{"description":"Optional project ID or path.","type":"string"},"revision":{"description":"Git commit SHA, tag or revision.","type":"string"}},"required":["revision"],"type":"object"},"name":"project_replay"}]}}
-{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"{\n  \"project\": {\n    \"id\": \"9480eca9da64ac6e\",\n    \"name\": \"fixture-project\",\n    \"rootPath\": \"C:\\\\Users\\\\soumi\\\\AppData\\\\Local\\\\Temp\\\\environment-os-verification-185401113b5d43949049538b8f544da7\\\\fixture-project\",\n    \"createdAt\": \"2026-12-20T19:54:11.6442221Z\",\n    \"updatedAt\": \"2026-12-20T19:54:16.4868893Z\",\n    \"lastScanAt\": \"2026-12-20T19:54:16.4868893Z\",\n    \"lastRevision\": \"3dc977831ee1c05b714cd4e40e735b869933b603\",\n    \"lastBranch\": \"main\"\n  },\n  \"projects\": [\n    {\n      \"id\": \"c026c48cb8bbece2\",\n      \"name\": \"environmentos\",\n      \"rootPath\": \"D:\\\\projects\\\\environmentos\",\n      \"createdAt\": \"2026-12-20T19:54:09.4707654Z\",\n      \"updatedAt\": \"2026-12-20T19:54:09.8821915Z\",\n      \"lastScanAt\": \"2026-12-20T19:54:09.8821915Z\"\n    },\n    {\n      \"id\": \"9480eca9da64ac6e\",\n      \"name\": \"fixture-project\",\n      \"rootPath\": \"C:\\\\Users\\\\soumi\\\\AppData\\\\Local\\\\Temp\\\\environment-os-verification-185401113b5d43949049538b8f544da7\\\\fixture-project\",\n      \"createdAt\": \"2026-12-20T19:54:11.6442221Z\",\n      \"updatedAt\": \"2026-12-20T19:54:16.4868893Z\",\n      \"lastScanAt\": \"2026-12-20T19:54:16.4868893Z\",\n      \"lastRevision\": \"3dc977831ee1c05b714cd4e40e735b869933b603\",\n      \"lastBranch\": \"main\"\n    }\n  ],\n  \"fileCount\": 8,\n  \"symbolCount\": 7,\n
-[output truncated]
-```
+MCP initialization, tool discovery and tool invocation completed successfully. The server advertised 9 tools. Raw protocol payloads are omitted from this public report because they included local project registry and temporary fixture paths.
 
 ## Interpretation
 

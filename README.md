@@ -4,7 +4,7 @@
 
 Environment OS is a local-first project intelligence system. It maintains a continuously refreshed model of a repository and exposes that model through a cross-platform CLI, a desktop application, a local read-only HTTP API, and an MCP server for compatible AI agents.
 
-The first release brings seven capabilities into one product:
+The integrated initial build brings seven capabilities into one product:
 
 1. **Project OS** — project registration, lifecycle, indexing, change monitoring and persistent state.
 2. **Structural code intelligence** — file inventory, language-aware symbol extraction, import relationships and project search.
@@ -94,20 +94,20 @@ wails build
 
 For Linux distributions using WebKit2GTK 4.1 (including current Ubuntu releases), build with `wails build -tags webkit2_41`. Windows requires the WebView2 runtime; macOS requires Xcode command-line tools. See the [Wails v2 installation guide](https://v2.wails.io/docs/gettingstarted/installation/) for exact platform requirements.
 
-GitHub Releases contain the desktop build for Windows x64, macOS Intel/Apple Silicon and Linux x64. Extract the matching archive and launch the included application. Linux systems need GTK3 and WebKit2GTK 4.1 runtime libraries. These early binaries are unsigned; Windows SmartScreen or macOS Gatekeeper may display an unverified-developer warning. The desktop app and CLI use the same local engine and database.
+**No downloadable desktop release has been published yet.** Once a version tag passes the release verification workflow, its GitHub Release will provide desktop archives for Windows x64, macOS Intel/Apple Silicon and Linux x64. Extract the matching archive and launch the included application. Linux systems need GTK3 and WebKit2GTK 4.1 runtime libraries. The current workflow does not sign binaries; Windows SmartScreen or macOS Gatekeeper may display an unverified-developer warning. The desktop app and CLI use the same local engine and database.
 
 The desktop agent page generates MCP configuration for the `environment-os` CLI. Install the CLI as well and ensure it is on `PATH` before connecting an AI agent.
 
 ## Repository and releases
 
-GitHub is the canonical source and release distribution point. Environment OS does not require a separate product website or hosted account. Releases are published from Git tags only after a separate verification job passes; source, release notes, checksums, CLI archives and desktop builds live in GitHub Releases.
+GitHub is the canonical source and intended release distribution point. Environment OS does not require a separate product website or hosted account. The GitHub Actions release workflow is configured to publish versioned releases from Git tags only after a separate verification job passes. Published releases will include release notes, checksums, CLI archives and desktop builds.
 
-Install the latest CLI release:
+After the first GitHub Release is published, install the latest CLI with:
 
 - Windows PowerShell: `./scripts/install.ps1`
 - macOS/Linux: `bash scripts/install.sh`
 
-The installers verify the downloaded archive against `SHA256SUMS.txt`. They become usable after the first GitHub Release has been published.
+The installers verify downloaded archives against `SHA256SUMS.txt`. They will become usable once the first matching GitHub Release assets have been published.
 
 ## Build status
 
