@@ -104,6 +104,13 @@ type IntegrationResult struct {
 	CheckedAt time.Time      `json:"checkedAt"`
 	Details   map[string]any `json:"details,omitempty"`
 }
+type ScanProgress struct {
+	Phase    string         `json:"phase"`
+	Message  string         `json:"message"`
+	Complete bool           `json:"complete,omitempty"`
+	Result   map[string]any `json:"result,omitempty"`
+	Error    string         `json:"error,omitempty"`
+}
 type Dashboard struct {
 	Project        *Project      `json:"project,omitempty"`
 	Projects       []Project     `json:"projects"`

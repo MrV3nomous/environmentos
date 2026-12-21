@@ -94,7 +94,7 @@ func (a *App) OpenProject() (core.Project, error) {
 	if err != nil {
 		return p, err
 	}
-	_, err = e.ScanProject(a.ctx, p.ID)
+	_, err = a.scanProject(p.ID)
 	if err != nil {
 		return p, err
 	}
@@ -134,6 +134,28 @@ func (a *App) Dashboard() (core.Dashboard, error) {
 	}
 	return e.Dashboard(a.CurrentProject())
 }
+func (a *App) scanProject(projectID string) (map[string]any, error) {
+	e, err := a.requireEngine()
+	if err != nil {
+		return nil, err
+	}
+
+	report := func(progress core.ScanProgress) {
+		runtime.EventsEmit(a.ctx, "environmentos:reconcile", progress)
+	}
+
+	result, err := e.ScanProjectWithProgress(a.ctx, projectID, report)
+	if err != nil {
+		report(core.ScanProgress{
+			Phase:   "failed",
+			Message: "Reconciliation stopped",
+			Error:   err.Error(),
+		})
+		return nil, err
+	}
+
+	return result, nil
+}
 func (a *App) ScanNow() (map[string]any, error) {
 	e, err := a.requireEngine()
 	if err != nil {
@@ -143,7 +165,7 @@ func (a *App) ScanNow() (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return e.ScanProject(a.ctx, p.ID)
+	return a.scanProject(p.ID)
 }
 func (a *App) Search(query string) ([]core.SearchHit, error) {
 	e, err := a.requireEngine()
@@ -203,6 +225,19 @@ func (a *App) AddIntegration(provider, repo string) (core.Integration, error) {
 		cfg["repo"] = repo
 	}
 	return e.AddIntegration(p.ID, provider, "default", cfg)
+}
+func (a *App) CheckIntegration(provider string) (core.IntegrationResult, error) {
+	e, err := a.requireEngine()
+	if err != nil {
+		return core.IntegrationResult{}, err
+	}
+
+	p, err := e.ResolveProject(a.CurrentProject())
+	if err != nil {
+		return core.IntegrationResult{}, err
+	}
+
+	return e.CheckIntegration(a.ctx, p.ID, provider)
 }
 func (a *App) CheckIntegrations() ([]core.IntegrationResult, error) {
 	e, err := a.requireEngine()
@@ -280,6 +315,29 @@ func (a *App) Edges() ([]core.Edge, error) {
 		return nil, err
 	}
 	return e.Edges(p.ID)
+}
+func (a *App) ProjectProfile() (core.ProjectProfile, error) {
+	e, err := a.requireEngine()
+	if err != nil {
+		return core.ProjectProfile{}, err
+	}
+
+	projectID := a.CurrentProject()
+	if projectID == "" {
+		projects, projectErr := e.Projects()
+		if projectErr != nil {
+			return core.ProjectProfile{}, projectErr
+		}
+		if len(projects) == 1 {
+			projectID = projects[0].ID
+		}
+	}
+
+	if projectID == "" {
+		return core.ProjectProfile{}, errors.New("no project selected")
+	}
+
+	return e.ProjectProfile(projectID)
 }
 func (a *App) MCPConfig() string {
 	command := "environment-os"

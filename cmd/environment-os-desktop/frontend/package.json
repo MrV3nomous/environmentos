@@ -1,10 +1,13 @@
 {
-  "name": "environment-os-desktop-ui",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "build": "node ./scripts/build.mjs",
-    "dev": "node ./scripts/dev.mjs"
-  }
+    "name": "environment-os-desktop-ui",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite --host 127.0.0.1 --port 34115 --strictPort"
+    },
+    "devDependencies": {
+        "vite": "^8.4.4"
+    }
 }

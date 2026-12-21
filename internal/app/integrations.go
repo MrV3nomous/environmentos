@@ -17,9 +17,9 @@ func (e *Engine) AddIntegration(projectID, provider, displayName string, config 
 		return Integration{}, err
 	}
 	switch provider {
-	case "github", "postgres", "docker", "supabase":
+	case "github", "gitlab", "bitbucket", "postgres", "mysql", "redis", "docker", "kubernetes", "terraform", "supabase", "firebase", "aws", "cloudflare", "vercel", "netlify":
 	default:
-		return Integration{}, fmt.Errorf("unsupported provider %q; supported: github, postgres, docker, supabase", provider)
+		return Integration{}, fmt.Errorf("unsupported provider %q; supported: github, gitlab, bitbucket, postgres, mysql, redis, docker, kubernetes, terraform, supabase, firebase, aws, cloudflare, vercel, netlify", provider)
 	}
 	if displayName == "" {
 		displayName = provider
@@ -29,12 +29,13 @@ func (e *Engine) AddIntegration(projectID, provider, displayName string, config 
 	}
 	// Credentials are deliberately not accepted in integration config. Providers
 	// use environment variables or their native CLI authentication instead.
+	repoProvider := provider == "github" || provider == "gitlab" || provider == "bitbucket"
 	for key := range config {
-		if key != "repo" || provider != "github" {
+		if key != "repo" || !repoProvider {
 			return Integration{}, fmt.Errorf("unsupported integration setting %q; credentials must remain in the OS credential store or provider environment", key)
 		}
 	}
-	if provider == "github" && config["repo"] != "" && !regexp.MustCompile(`^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`).MatchString(config["repo"]) {
+	if (provider == "github" || provider == "gitlab" || provider == "bitbucket") && config["repo"] != "" && !regexp.MustCompile(`^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`).MatchString(config["repo"]) {
 		return Integration{}, fmt.Errorf("GitHub repository must be in owner/name format")
 	}
 	b, _ := json.Marshal(config)
@@ -70,6 +71,70 @@ func (e *Engine) Integrations(projectID string) ([]Integration, error) {
 		out = append(out, v)
 	}
 	return out, rows.Err()
+}
+func (e *Engine) CheckIntegration(
+	ctx context.Context,
+	projectID string,
+	provider string,
+) (IntegrationResult, error) {
+	p, err := e.Project(projectID)
+	if err != nil {
+		return IntegrationResult{}, err
+	}
+
+	items, err := e.Integrations(projectID)
+	if err != nil {
+		return IntegrationResult{}, err
+	}
+
+	for _, item := range items {
+		if item.Provider != provider || !item.Enabled {
+			continue
+		}
+
+		result := ext.Check(ctx, item.Provider, p.RootPath, item.Config)
+
+		checked := IntegrationResult{
+			Provider:  result.Provider,
+			Status:    result.Status,
+			Message:   result.Message,
+			CheckedAt: result.CheckedAt,
+			Details:   result.Details,
+		}
+
+		_, updateErr := e.db.Exec(
+			`UPDATE integrations
+             SET last_checked_at=?, last_status=?, last_message=?
+             WHERE id=?`,
+			result.CheckedAt.UTC().Format(time.RFC3339Nano),
+			result.Status,
+			result.Message,
+			item.ID,
+		)
+		if updateErr != nil {
+			return checked, updateErr
+		}
+
+		_ = e.recordEvent(
+			projectID,
+			"integration.checked",
+			"Integration checked",
+			map[string]any{
+				"provider": result.Provider,
+				"status":   result.Status,
+				"message":  result.Message,
+			},
+			"verified",
+			"",
+		)
+
+		return checked, nil
+	}
+
+	return IntegrationResult{}, fmt.Errorf(
+		"integration %q is not configured for this project",
+		provider,
+	)
 }
 func (e *Engine) CheckIntegrations(ctx context.Context, projectID string) ([]IntegrationResult, error) {
 	p, err := e.Project(projectID)

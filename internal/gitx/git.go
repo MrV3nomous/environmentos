@@ -3,17 +3,17 @@ package gitx
 import (
 	"bytes"
 	"fmt"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/MrV3nomous/environment-os/internal/domain"
+	"github.com/MrV3nomous/environment-os/internal/process"
 )
 
 func run(root string, args ...string) ([]byte, error) {
-	cmd := exec.Command("git", args...)
+	cmd := process.Command("git", args...)
 	cmd.Dir = root
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr

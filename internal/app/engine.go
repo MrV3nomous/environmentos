@@ -208,14 +208,29 @@ func (e *Engine) RecordEvent(projectID, typ, title string, details map[string]an
 	return e.recordEvent(projectID, typ, title, details, trust, revision)
 }
 func (e *Engine) ScanProject(ctx context.Context, projectID string) (map[string]any, error) {
+	return e.ScanProjectWithProgress(ctx, projectID, nil)
+}
+
+func (e *Engine) ScanProjectWithProgress(
+	ctx context.Context,
+	projectID string,
+	report func(ScanProgress),
+) (map[string]any, error) {
+	emit := func(progress ScanProgress) {
+		if report != nil {
+			report(progress)
+		}
+	}
 	p, err := e.Project(projectID)
 	if err != nil {
 		return nil, err
 	}
+	emit(ScanProgress{Phase: "discover", Message: "Discovering files and parsing source structure"})
 	result, err := indexer.Scan(p.RootPath)
 	if err != nil {
 		return nil, fmt.Errorf("scan project: %w", err)
 	}
+	emit(ScanProgress{Phase: "index", Message: "Writing discovered files and symbols into the local index", Result: map[string]any{"discoveredFiles": len(result.Files), "skippedFiles": result.Skipped, "indexedBytes": result.Bytes}})
 	tx, err := e.db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
@@ -258,6 +273,7 @@ func (e *Engine) ScanProject(ctx context.Context, projectID string) (map[string]
 			}
 		}
 	}
+	emit(ScanProgress{Phase: "relationships", Message: "Resolving imports and code relationships"})
 	// Resolve only relative file imports. Module/package imports are retained as file-level evidence in searchable text, not guessed into graph nodes.
 	for _, f := range result.Files {
 		for _, imp := range f.Imports {
@@ -273,6 +289,7 @@ func (e *Engine) ScanProject(ctx context.Context, projectID string) (map[string]
 			}
 		}
 	}
+	emit(ScanProgress{Phase: "persist", Message: "Reconciling removed files and saving project state"})
 	rows, err := tx.QueryContext(ctx, `SELECT path FROM files WHERE project_id=?`, projectID)
 	if err != nil {
 		return nil, err
@@ -310,7 +327,23 @@ func (e *Engine) ScanProject(ctx context.Context, projectID string) (map[string]
 		_ = e.captureGitTimeline(p, state)
 	}
 	_ = e.recordEvent(projectID, "project.scan", "Project index reconciled", map[string]any{"indexedFiles": len(result.Files), "removedFiles": len(stale), "skippedFiles": result.Skipped, "bytes": result.Bytes}, "verified", state.Revision)
-	return map[string]any{"indexedFiles": len(result.Files), "removedFiles": len(stale), "skippedFiles": result.Skipped, "indexedBytes": result.Bytes, "branch": state.Branch, "revision": state.Revision}, nil
+	summary := map[string]any{
+		"indexedFiles": len(result.Files),
+		"removedFiles": len(stale),
+		"skippedFiles": result.Skipped,
+		"indexedBytes": result.Bytes,
+		"branch":       state.Branch,
+		"revision":     state.Revision,
+	}
+
+	emit(ScanProgress{
+		Phase:    "complete",
+		Message:  "Project environment is up to date",
+		Complete: true,
+		Result:   summary,
+	})
+
+	return summary, nil
 }
 func (e *Engine) captureGitTimeline(p Project, state GitState) error {
 	commits, err := gitx.Log(p.RootPath, 200)

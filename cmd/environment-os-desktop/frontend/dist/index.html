@@ -1,45 +1,498 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0f13"><title>Environment OS</title>
-<link rel="stylesheet" href="/app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F7F4">
+  <meta name="description" content="A private intelligence environment for software projects.">
+  <link rel="icon" type="image/png" href="/assets/environmentos-leaf-transparent-CH2H7z71.png">
+  <title>Environment OS</title>
+  <script type="module" crossorigin src="/assets/index-DZNo8S09.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DH8BPj5g.css">
 </head>
 <body>
 <div class="app-shell">
+
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">E</div><div><strong>Environment OS</strong><small>PROJECT INTELLIGENCE</small></div></div>
-    <div class="side-label">WORKSPACE</div>
-    <div class="project-select"><span class="project-dot"></span><select id="project-select"><option>Loading projects…</option></select><button id="open-project" class="icon-button" title="Open project">＋</button></div>
-    <div class="side-label">ENVIRONMENT</div>
-    <nav id="nav">
-      <button class="nav-item active" data-page="overview"><span>⌂</span> Overview</button>
-      <button class="nav-item" data-page="intelligence"><span>◇</span> Code intelligence</button>
-      <button class="nav-item" data-page="memory"><span>◈</span> Engineering memory</button>
-      <button class="nav-item" data-page="agents"><span>✳</span> AI environment</button>
-      <button class="nav-item" data-page="integrations"><span>⌘</span> Integrations</button>
-      <button class="nav-item" data-page="changes"><span>⌁</span> Change intelligence</button>
-      <button class="nav-item" data-page="timeline"><span>◷</span> Timeline & replay</button>
+    <a class="brand" href="#" aria-label="Environment OS home" data-goto="overview">
+      <img class="brand-mark" src="/assets/environmentos-leaf-transparent-CH2H7z71.png" alt="Environment OS leaf">
+      <span class="brand-copy">
+        <strong>Environment OS</strong>
+        <small>YOUR WORK, IN CONTEXT</small>
+      </span>
+    </a>
+
+    <div class="workspace-heading">
+      <span class="section-label">CURRENT PROJECT</span>
+      <button class="project-add" id="open-project" type="button" title="Open a project" aria-label="Open a project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <div class="project-select">
+      <span class="project-indicator"></span>
+      <select id="project-select" aria-label="Select project">
+        <option>Loading projects...</option>
+      </select>
+    </div>
+
+    <nav id="nav" class="primary-nav" aria-label="Main navigation">
+      <div class="nav-group">
+        <span class="section-label">WORKSPACE</span>
+
+        <button class="nav-item active" type="button" data-page="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>
+          </svg>
+          <span>Overview</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <span class="section-label">UNDERSTAND</span>
+
+        <button class="nav-item" type="button" data-page="intelligence">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5H5v14h3M16 5h3v14h-3M10 8l-2 4 2 4M14 8l2 4-2 4"/>
+          </svg>
+          <span>Code structure</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-8-4.4-8-11V5l8-3 8 3v5c0 6.6-8 11-8 11Z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+          <span>Engineering memory</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <span class="section-label">CONNECT</span>
+
+        <button class="nav-item" type="button" data-page="agents">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>AI environment</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="integrations">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 17v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2"/>
+            <rect x="3" y="7" width="18" height="10" rx="3"/>
+            <path d="M8 12h.01M16 12h.01"/>
+          </svg>
+          <span>Connections</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <span class="section-label">REVIEW</span>
+
+        <button class="nav-item" type="button" data-page="changes">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h10M4 17h13"/>
+            <circle cx="18" cy="12" r="2"/>
+          </svg>
+          <span>Changes</span>
+        </button>
+
+        <button class="nav-item" type="button" data-page="timeline">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Project history</span>
+        </button>
+      </div>
     </nav>
-    <div class="sidebar-bottom"><div class="engine-status"><span class="status-pulse"></span><span>Local engine</span><b id="engine-status">Ready</b></div><div class="sidebar-foot">PRIVATE BY DESIGN <span>·</span> LOCAL FIRST</div></div>
+
+    <div class="sidebar-bottom">
+      <div class="engine-status">
+        <span class="status-pulse"></span>
+        <span>Local engine</span>
+        <strong id="engine-status">Ready</strong>
+      </div>
+
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>Private by design</span>
+      </div>
+    </div>
   </aside>
+
   <main class="main">
-    <header class="topbar"><div><div class="eyebrow" id="crumb">WORKSPACE / OVERVIEW</div><h1 id="page-title">Project overview</h1></div><div class="top-actions"><span class="branch-pill" id="branch-pill">No project selected</span><button class="btn btn-secondary" id="rescan">↻ Reconcile index</button></div></header>
+    <header class="topbar">
+      <div class="page-heading">
+        <div class="eyebrow" id="crumb">WORKSPACE / OVERVIEW</div>
+        <h1 id="page-title">Project overview</h1>
+      </div>
+
+      <div class="top-actions">
+        <span class="branch-pill" id="branch-pill">No project selected</span>
+        <button class="btn btn-secondary" id="rescan" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 7v5h-5M4 17v-5h5"/>
+            <path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/>
+          </svg>
+          Reconcile
+        </button>
+      </div>
+    </header>
+
     <section id="page-overview" class="page active">
-      <div class="hero"><div><div class="eyebrow">YOUR PROJECT, UNDERSTOOD</div><h2 id="project-name">Welcome to Environment OS</h2><p id="project-path">Register a repository to begin building its persistent project intelligence.</p><div class="hero-actions"><button class="btn btn-primary" id="hero-open">Open a project <span>→</span></button><button class="btn btn-quiet" id="hero-scan">Refresh understanding</button></div></div><div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">E</div><i class="orbit-node node-a"></i><i class="orbit-node node-b"></i><i class="orbit-node node-c"></i></div></div>
-      <div class="metrics"><article class="metric"><span>INDEXED FILES</span><strong id="metric-files">—</strong><small>Repository inventory</small></article><article class="metric"><span>CODE SYMBOLS</span><strong id="metric-symbols">—</strong><small>Functions, types & declarations</small></article><article class="metric"><span>RELATIONSHIPS</span><strong id="metric-edges">—</strong><small>Recorded import edges</small></article><article class="metric"><span>ENGINEERING MEMORY</span><strong id="metric-memory">—</strong><small>Persistent knowledge records</small></article></div>
-      <div class="two-col"><article class="panel"><div class="panel-head"><div><div class="eyebrow">PROJECT INTELLIGENCE</div><h3>Ask your project</h3></div><span class="panel-icon">✳</span></div><p class="muted">Search the living index or compile evidence-backed context for an AI coding task.</p><div class="search-box"><span>⌕</span><input id="overview-query" placeholder="Where is authentication enforced?"/><button id="overview-search">Search</button></div><div id="overview-results" class="results empty-state">Your results will appear here.</div></article><article class="panel"><div class="panel-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Project timeline</h3></div><button class="text-button" data-goto="timeline">View all →</button></div><div id="recent-events" class="event-list"><div class="empty-state">No recorded activity yet.</div></div></article></div>
-      <div class="panel quick-panel"><div class="panel-head"><div><div class="eyebrow">SYSTEM STATUS</div><h3>One environment. Seven capabilities.</h3></div><span class="pill pill-green">LOCAL ENGINE ACTIVE</span></div><div class="capability-grid"><div><b>01</b><span>Project OS</span><small>Lifecycle & indexing</small></div><div><b>02</b><span>Code intelligence</span><small>Structure & relationships</small></div><div><b>03</b><span>Engineering memory</span><small>Decisions & knowledge</small></div><div><b>04</b><span>AI environment</span><small>Shared agent context</small></div><div><b>05</b><span>Infrastructure</span><small>Read-only integrations</small></div><div><b>06</b><span>Change intelligence</span><small>Impact & verification</small></div><div><b>07</b><span>Timeline & replay</span><small>Project evolution</small></div></div></div>
+      <div class="hero project-hero">
+  <div class="hero-copy">
+    <div class="eyebrow hero-eyebrow">YOUR WORK, IN CONTEXT</div>
+    <h2 id="project-name">A clearer view of every project.</h2>
+    <p id="project-path">Open a local project or select one you have already registered. Environment OS builds a private understanding of its code, dependencies and history.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="hero-open" type="button">Open a project</button>
+      <button class="btn btn-quiet" id="hero-scan" type="button" hidden>Refresh understanding</button>
+    </div>
+    <div id="project-switcher" class="project-switcher" hidden></div>
+  </div>
+
+  <button class="leaf-discovery" id="leaf-discover" type="button" aria-label="Discover and select a project">
+    <span class="leaf-halo">
+      <img class="hero-leaf" src="/assets/environmentos-leaf-transparent-CH2H7z71.png" alt="">
+    </span>
+    <span class="leaf-caption" id="leaf-caption">DISCOVER PROJECTS</span>
+    <span class="leaf-subcaption">Your environment starts here</span>
+  </button>
+</div>
+<div class="project-profile-grid" id="project-profile-grid" hidden>
+  <article class="panel project-identity-card">
+    <div class="project-logo-frame">
+      <img id="project-logo" src="" alt="Project logo">
+    </div>
+    <div class="project-identity-copy">
+      <div class="eyebrow">SELECTED PROJECT</div>
+      <h3 id="profile-title">Project</h3>
+      <p id="profile-subtitle" class="profile-path"></p>
+      <p id="profile-description" class="muted">Project information discovered from local manifests.</p>
+      <div id="project-ecosystems" class="profile-tags"></div>
+      <small id="profile-manifests" class="muted"></small>
+    </div>
+  </article>
+
+  <div class="two-col profile-detail-columns">
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">FROM PROJECT MANIFESTS</div>
+          <h3>Dependencies</h3>
+        </div>
+        <span class="count" id="dependency-count">0</span>
+      </div>
+      <div id="dependency-list" class="profile-list">
+        <div class="empty-state">No supported dependency manifest detected.</div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">INFRASTRUCTURE</div>
+          <h3>Connections</h3>
+        </div>
+        <span class="count" id="connections-count">0</span>
+      </div>
+      <div id="connections-list" class="profile-list">
+        <div class="empty-state">No services connected yet.</div>
+      </div>
+      <button class="text-button" type="button" data-goto="integrations">Manage connections</button>
+    </article>
+  </div>
+</div>
+<div class="metrics" aria-label="Project summary">
+        <article class="metric">
+          <span>FILES INDEXED</span>
+          <strong id="metric-files">-</strong>
+          <small>Project inventory</small>
+        </article>
+        <article class="metric">
+          <span>CODE SYMBOLS</span>
+          <strong id="metric-symbols">-</strong>
+          <small>Functions and types</small>
+        </article>
+        <article class="metric">
+          <span>RELATIONSHIPS</span>
+          <strong id="metric-edges">-</strong>
+          <small>Recorded dependencies</small>
+        </article>
+        <article class="metric">
+          <span>MEMORY</span>
+          <strong id="metric-memory">-</strong>
+          <small>Project knowledge</small>
+        </article>
+      </div>
+
+      <div class="two-col overview-columns">
+        <article class="panel ask-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">PROJECT INTELLIGENCE</div>
+              <h3>Ask your project</h3>
+            </div>
+            <span class="panel-symbol">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+                <circle cx="12" cy="12" r="3.5"/>
+              </svg>
+            </span>
+          </div>
+
+          <p class="muted">Find code, understand behaviour, or prepare useful context for your next task.</p>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input id="overview-query" placeholder="Where is authentication handled?" aria-label="Search your project">
+            <button id="overview-search" type="button">Search</button>
+          </div>
+          <div id="overview-results" class="results empty-state">Search results will appear here.</div>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">WHAT HAS HAPPENED</div>
+              <h3>Recent activity</h3>
+            </div>
+            <button class="text-button" type="button" data-goto="timeline">View history</button>
+          </div>
+          <div id="recent-events" class="event-list">
+            <div class="empty-state">Project activity will appear here.</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="overview-footnote">
+        <span class="footnote-mark"></span>
+        Your source code stays on your machine. The local index is derived and can be rebuilt.
+      </div>
     </section>
-    <section id="page-intelligence" class="page"><div class="page-intro"><div><div class="eyebrow">PILLAR 02</div><h2>Structural code intelligence</h2><p>Explore indexed source, discovered symbols and import relationships. Heuristic relationships are clearly marked.</p></div></div><div class="search-box wide"><span>⌕</span><input id="code-query" placeholder="Search code, symbols, modules or behaviour…"/><button id="code-search">Search</button></div><div id="code-results" class="panel results empty-state">Search the project index to inspect evidence.</div><div class="two-col"><div class="panel"><div class="panel-head"><div><div class="eyebrow">DECLARATIONS</div><h3>Known symbols</h3></div><span class="count" id="symbol-count">0</span></div><div id="symbol-list" class="compact-list"></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">DEPENDENCIES</div><h3>Import graph edges</h3></div><span class="count" id="edge-count">0</span></div><div id="edge-list" class="compact-list"></div></div></div></section>
-    <section id="page-memory" class="page"><div class="page-intro"><div><div class="eyebrow">PILLAR 03</div><h2>Engineering memory</h2><p>Preserve why the project works the way it does: decisions, constraints, conventions, lessons and unresolved questions.</p></div></div><div class="memory-compose panel"><div class="eyebrow">ADD KNOWLEDGE</div><input id="memory-title" placeholder="A clear, searchable title"/><textarea id="memory-content" placeholder="Record the decision, constraint or lesson. Include why it matters…"></textarea><div class="form-row"><select id="memory-kind"><option value="decision">Decision</option><option value="constraint">Constraint</option><option value="convention">Convention</option><option value="lesson">Lesson</option><option value="unresolved">Unresolved question</option><option value="architecture">Architecture</option></select><button class="btn btn-primary" id="save-memory">Save to project memory →</button></div><small class="muted">Desktop-authored entries are marked human-confirmed. AI-proposed entries remain separate until approved.</small></div><div id="memory-list" class="memory-list"></div></section>
-    <section id="page-agents" class="page"><div class="page-intro"><div><div class="eyebrow">PILLAR 04</div><h2>Universal AI environment</h2><p>Connect compatible agents to the same persistent project understanding through the Model Context Protocol.</p></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">MCP SERVER</div><h3>Connect an AI coding agent</h3></div><span class="pill pill-green">STDIO TRANSPORT</span></div><p class="muted">Add the configuration below to an MCP-compatible client. Environment OS exposes project status, search, context compilation, memory, impact, integrations and timeline tools.</p><pre id="mcp-config" class="code-block">Loading executable path…</pre><button class="btn btn-secondary" id="copy-mcp">Copy configuration</button></div><div class="two-col"><div class="panel"><div class="eyebrow">CONTEXT COMPILER</div><h3>Task-specific context</h3><p class="muted">Generate a compact context package with source hashes, line ranges, revision and relevant memories.</p><div class="search-box"><input id="agent-query" placeholder="Describe a coding task…"/><button id="compile-context">Compile</button></div></div><div class="panel"><div class="eyebrow">AGENT SAFETY</div><h3>Shared understanding, bounded authority</h3><ul class="clean-list"><li>Agents can search and read project context.</li><li>AI-created memories are marked proposed.</li><li>Infrastructure adapters are read-only.</li><li>No implicit test or deployment execution.</li></ul></div></div><div id="context-output" class="panel results empty-state">Compiled context will appear here.</div></section>
-    <section id="page-integrations" class="page"><div class="page-intro"><div><div class="eyebrow">PILLAR 05</div><h2>Connected infrastructure</h2><p>Bring the real state of development services into the project model. All built-in adapters are read-only.</p></div><button class="btn btn-secondary" id="check-integrations">Check all connections ↻</button></div><div class="integration-grid"><article class="integration-card"><div class="integration-icon">GH</div><h3>GitHub</h3><p>Repository metadata, default branch and visibility.</p><input id="github-repo" placeholder="owner/repository"/><button data-integration="github" class="btn btn-secondary full">Connect GitHub</button></article><article class="integration-card"><div class="integration-icon">PG</div><h3>PostgreSQL</h3><p>Read server version and visible schema inventory.</p><small>ENVOS_POSTGRES_DSN</small><button data-integration="postgres" class="btn btn-secondary full">Configure PostgreSQL</button></article><article class="integration-card"><div class="integration-icon">DK</div><h3>Docker</h3><p>Inspect engine version and running containers.</p><small>Docker CLI on PATH</small><button data-integration="docker" class="btn btn-secondary full">Connect Docker</button></article><article class="integration-card"><div class="integration-icon">SB</div><h3>Supabase</h3><p>Inspect local Supabase project status.</p><small>Supabase CLI on PATH</small><button data-integration="supabase" class="btn btn-secondary full">Connect Supabase</button></article></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">CONNECTIONS</div><h3>Integration status</h3></div></div><div id="integration-list" class="integration-list"><div class="empty-state">No integrations configured.</div></div></div></section>
-    <section id="page-changes" class="page"><div class="page-intro"><div><div class="eyebrow">PILLAR 06</div><h2>Change intelligence</h2><p>Understand what might be affected before a change ships. Reports are evidence-led heuristics, not formal proofs.</p></div><button class="btn btn-primary" id="run-impact">Analyse working tree →</button></div><div id="impact-output" class="panel empty-state">Run an impact analysis to inspect uncommitted changes, importers and likely tests.</div></section>
-    <section id="page-timeline" class="page"><div class="page-intro"><div><div class="eyebrow">PILLAR 07</div><h2>Timeline & replay</h2><p>Follow the evolution of the project and reconstruct captured context at a historical Git revision.</p></div></div><div class="panel replay-panel"><div class="eyebrow">RECONSTRUCT A REVISION</div><div class="search-box"><input id="replay-revision" placeholder="Git commit SHA, tag or revision…"/><button id="run-replay">Replay context</button></div><div id="replay-output" class="results"></div></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">RECORDED HISTORY</div><h3>Project events</h3></div><button class="text-button" id="refresh-timeline">Refresh ↻</button></div><div id="timeline-list" class="timeline-list"><div class="empty-state">No events captured yet.</div></div></div></section>
-    <footer class="footer"><span>ENVIRONMENT OS <b>1.0.0</b></span><span>LOCAL FIRST · SOURCE STAYS ON YOUR MACHINE</span></footer>
+
+    <section id="page-intelligence" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">UNDERSTAND YOUR CODE</div>
+          <h2>Code structure</h2>
+          <p>Explore indexed source, discovered symbols and recorded import relationships.</p>
+        </div>
+      </div>
+
+      <div class="search-box wide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input id="code-query" placeholder="Search code, symbols, modules or behaviour..." aria-label="Search code">
+        <button id="code-search" type="button">Search</button>
+      </div>
+
+      <div id="code-results" class="panel results empty-state">Search the project index to inspect evidence.</div>
+
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-head">
+            <div><div class="eyebrow">DECLARATIONS</div><h3>Known symbols</h3></div>
+            <span class="count" id="symbol-count">0</span>
+          </div>
+          <div id="symbol-list" class="compact-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div><div class="eyebrow">DEPENDENCIES</div><h3>Import relationships</h3></div>
+            <span class="count" id="edge-count">0</span>
+          </div>
+          <div id="edge-list" class="compact-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="page-memory" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">KNOWLEDGE THAT SURVIVES</div>
+          <h2>Engineering memory</h2>
+          <p>Keep important decisions, constraints and lessons attached to the project.</p>
+        </div>
+      </div>
+
+      <div class="memory-compose panel">
+        <div class="eyebrow">ADD TO PROJECT MEMORY</div>
+        <input id="memory-title" placeholder="Give this knowledge a clear title" aria-label="Memory title">
+        <textarea id="memory-content" placeholder="What should the project remember? Include the reason and context..." aria-label="Memory content"></textarea>
+        <div class="form-row">
+          <select id="memory-kind" aria-label="Memory type">
+            <option value="decision">Decision</option>
+            <option value="constraint">Constraint</option>
+            <option value="convention">Convention</option>
+            <option value="lesson">Lesson</option>
+            <option value="unresolved">Unresolved question</option>
+            <option value="architecture">Architecture</option>
+          </select>
+          <button class="btn btn-primary" id="save-memory" type="button">Save knowledge</button>
+        </div>
+        <small class="muted">Human-confirmed entries are kept distinct from AI-proposed knowledge.</small>
+      </div>
+
+      <div id="memory-list" class="memory-list"></div>
+    </section>
+
+    <section id="page-agents" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">A SHARED CONTEXT FOR YOUR TOOLS</div>
+          <h2>AI environment</h2>
+          <p>Give compatible coding agents access to the same persistent project understanding.</p>
+        </div>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div><div class="eyebrow">MODEL CONTEXT PROTOCOL</div><h3>Connect an AI coding agent</h3></div>
+          <span class="pill pill-green">LOCAL STDIO</span>
+        </div>
+        <p class="muted">Use this configuration in an MCP-compatible client. Agents can read project context and search the local index.</p>
+        <pre id="mcp-config" class="code-block">Loading executable path...</pre>
+        <button class="btn btn-secondary" id="copy-mcp" type="button">Copy configuration</button>
+      </article>
+
+      <div class="two-col">
+        <article class="panel">
+          <div class="eyebrow">TASK CONTEXT</div>
+          <h3>Prepare a coding task</h3>
+          <p class="muted">Compile relevant source, project memories and revision details into a focused context package.</p>
+          <div class="search-box">
+            <input id="agent-query" placeholder="Describe what you are working on..." aria-label="Coding task">
+            <button id="compile-context" type="button">Prepare</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="eyebrow">BOUNDED AUTHORITY</div>
+          <h3>Your project remains yours</h3>
+          <ul class="clean-list">
+            <li>Agents can search and read project context.</li>
+            <li>AI-proposed memories remain distinguishable.</li>
+            <li>Built-in infrastructure adapters are read-only.</li>
+            <li>No implicit test or deployment execution.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div id="context-output" class="panel results empty-state">Your prepared context will appear here.</div>
+    </section>
+
+    <section id="page-integrations" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">YOUR DEVELOPMENT ENVIRONMENT</div>
+          <h2>Connections</h2>
+          <p>Bring useful infrastructure state into the project model. Built-in adapters are read-only.</p>
+        </div>
+        <button class="btn btn-secondary" id="check-integrations" type="button">Check connections</button>
+      </div>
+
+      <div class="integration-grid">
+        <article class="integration-card">
+          <div class="integration-icon">GH</div>
+          <h3>GitHub</h3>
+          <p>Repository metadata, default branch and visibility.</p>
+          <input id="github-repo" placeholder="owner/repository" aria-label="GitHub repository">
+          <button data-integration="github" class="btn btn-secondary full" type="button">Connect GitHub</button>
+        </article>
+
+        <article class="integration-card">
+          <div class="integration-icon">PG</div>
+          <h3>PostgreSQL</h3>
+          <p>Read server version and visible schema inventory.</p>
+          <small>ENVOS_POSTGRES_DSN</small>
+          <button data-integration="postgres" class="btn btn-secondary full" type="button">Configure</button>
+        </article>
+
+        <article class="integration-card">
+          <div class="integration-icon">DK</div>
+          <h3>Docker</h3>
+          <p>Inspect engine version and running containers.</p>
+          <small>Docker CLI on PATH</small>
+          <button data-integration="docker" class="btn btn-secondary full" type="button">Connect Docker</button>
+        </article>
+
+        <article class="integration-card">
+          <div class="integration-icon">SB</div>
+          <h3>Supabase</h3>
+          <p>Inspect local Supabase project status.</p>
+          <small>Supabase CLI on PATH</small>
+          <button data-integration="supabase" class="btn btn-secondary full" type="button">Connect Supabase</button>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div><div class="eyebrow">CONNECTED SERVICES</div><h3>Connection status</h3></div>
+        </div>
+        <div id="integration-list" class="integration-list">
+          <div class="empty-state">No connections configured.</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="page-changes" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">BEFORE THE NEXT CHANGE</div>
+          <h2>Change intelligence</h2>
+          <p>Understand what might be affected before a change ships. Findings are evidence-led heuristics, not formal proofs.</p>
+        </div>
+        <button class="btn btn-primary" id="run-impact" type="button">Review working tree</button>
+      </div>
+
+      <div id="impact-output" class="panel empty-state">Review the working tree to inspect changed files, likely dependants and candidate tests.</div>
+    </section>
+
+    <section id="page-timeline" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">HOW YOUR PROJECT EVOLVED</div>
+          <h2>Project history</h2>
+          <p>Follow recorded project activity and reconstruct captured context at a historical Git revision.</p>
+        </div>
+      </div>
+
+      <article class="panel replay-panel">
+        <div class="eyebrow">REVISIT A REVISION</div>
+        <h3>Replay project context</h3>
+        <div class="search-box">
+          <input id="replay-revision" placeholder="Commit SHA, tag or revision..." aria-label="Git revision">
+          <button id="run-replay" type="button">Replay</button>
+        </div>
+        <div id="replay-output" class="results"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div><div class="eyebrow">RECORDED HISTORY</div><h3>Project events</h3></div>
+          <button class="text-button" id="refresh-timeline" type="button">Refresh</button>
+        </div>
+        <div id="timeline-list" class="timeline-list">
+          <div class="empty-state">No project events recorded yet.</div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>ENVIRONMENT OS <strong>1.0.0</strong></span>
+      <span>LOCAL FIRST. PRIVATE BY DESIGN.</span>
+    </footer>
   </main>
 </div>
-<div id="toast" class="toast"></div>
-<script src="/app.js"></script>
-</body></html>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

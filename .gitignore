@@ -15,3 +15,6 @@ node_modules/
 
 # Local build output
 /bin/
+/cmd/environment-os-desktop/build/
+/cmd/environment-os-desktop/frontend/package.json.md5
+/cmd/environment-os-desktop/frontend/wailsjs/
