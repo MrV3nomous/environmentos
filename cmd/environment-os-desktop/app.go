@@ -7,27 +7,36 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"sync"
+	"sync/atomic"
 
 	core "github.com/MrV3nomous/environment-os/internal/app"
+	cmdregistry "github.com/MrV3nomous/environment-os/internal/command"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
 type App struct {
-	ctx            context.Context
-	engine         *core.Engine
-	currentProject string
-	mu             sync.RWMutex
-	cancel         context.CancelFunc
-	watchCtx       context.Context
-	watchers       sync.WaitGroup
-	watching       map[string]bool
+	ctx             context.Context
+	engine          *core.Engine
+	currentProject  string
+	mu              sync.RWMutex
+	cancel          context.CancelFunc
+	watchCtx        context.Context
+	watchers        sync.WaitGroup
+	watching        map[string]bool
+	terminalMu      sync.Mutex
+	terminalJobs    map[string]context.CancelFunc
+	terminalWG      sync.WaitGroup
+	terminalSeq     atomic.Uint64
+	terminalClosing bool
 }
 
 func NewApp() *App { return &App{} }
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 	a.watching = make(map[string]bool)
+	a.terminalJobs = make(map[string]context.CancelFunc)
 	eng, err := core.OpenDefault()
 	if err != nil {
 		return
@@ -46,7 +55,14 @@ func (a *App) shutdown(ctx context.Context) {
 	if a.cancel != nil {
 		a.cancel()
 	}
+	a.terminalMu.Lock()
+	a.terminalClosing = true
+	for _, stopJob := range a.terminalJobs {
+		stopJob()
+	}
+	a.terminalMu.Unlock()
 	a.watchers.Wait()
+	a.terminalWG.Wait()
 	if a.engine != nil {
 		_ = a.engine.Close()
 	}
@@ -107,7 +123,7 @@ func (a *App) OpenProject() (core.Project, error) {
 
 func (a *App) startWatching(projectID string) {
 	a.mu.Lock()
-	if a.watching[projectID] || a.engine == nil || a.watchCtx == nil {
+	if a.watching[projectID] || a.engine == nil || a.watchCtx == nil || a.watchCtx.Err() != nil {
 		a.mu.Unlock()
 		return
 	}
@@ -353,4 +369,104 @@ func (a *App) MCPConfig() string {
 		}
 	}
 	return fmt.Sprintf("{\n  \"mcpServers\": {\n    \"environment-os\": {\n      \"command\": %q,\n      \"args\": [\"mcp\"]\n    }\n  }\n}", filepath.Clean(command))
+}
+
+type terminalEventWriter struct {
+	app   *App
+	jobID string
+}
+
+func (w terminalEventWriter) Write(data []byte) (int, error) {
+	if len(data) == 0 {
+		return 0, nil
+	}
+	if w.app != nil && w.app.ctx != nil {
+		runtime.EventsEmit(w.app.ctx, "environmentos:command:output", map[string]any{
+			"jobId": w.jobID,
+			"chunk": string(data),
+		})
+	}
+	return len(data), nil
+}
+
+func (a *App) CommandCatalog() []cmdregistry.CommandInfo {
+	return cmdregistry.Catalog()
+}
+
+func (a *App) CommandCompletions(input string) []cmdregistry.Suggestion {
+	return cmdregistry.Completions(input)
+}
+
+func (a *App) StartCommand(line string) (string, error) {
+	if strings.TrimSpace(line) == "" {
+		return "", errors.New("enter an Environment OS command")
+	}
+	engine, err := a.requireEngine()
+	if err != nil {
+		return "", err
+	}
+	if a.ctx == nil || a.ctx.Err() != nil {
+		return "", errors.New("Environment OS is shutting down")
+	}
+
+	jobID := fmt.Sprintf("terminal-%d", a.terminalSeq.Add(1))
+	jobCtx, cancelJob := context.WithCancel(a.ctx)
+	a.terminalMu.Lock()
+	if a.terminalClosing {
+		a.terminalMu.Unlock()
+		cancelJob()
+		return "", errors.New("Environment OS is shutting down")
+	}
+	if a.terminalJobs == nil {
+		a.terminalJobs = make(map[string]context.CancelFunc)
+	}
+	a.terminalJobs[jobID] = cancelJob
+	a.terminalWG.Add(1)
+	projectID := a.CurrentProject()
+	a.terminalMu.Unlock()
+
+	go func() {
+		defer a.terminalWG.Done()
+		stream := terminalEventWriter{app: a, jobID: jobID}
+		onProjectSelected := func(id string) {
+			a.mu.Lock()
+			a.currentProject = id
+			a.mu.Unlock()
+			a.startWatching(id)
+			runtime.EventsEmit(a.ctx, "environmentos:command:project", map[string]string{"projectId": id})
+		}
+		err := cmdregistry.ExecuteLine(jobCtx, engine, projectID, line, nil, stream, stream, onProjectSelected)
+		exitCode := 0
+		errorText := ""
+		cancelled := errors.Is(err, context.Canceled)
+		if err != nil && !cancelled {
+			exitCode = 1
+			errorText = err.Error()
+			_, _ = fmt.Fprintf(stream, "\nError: %s\n", errorText)
+		} else if cancelled {
+			exitCode = 130
+			_, _ = fmt.Fprintln(stream, "\nCommand stopped.")
+		}
+		a.terminalMu.Lock()
+		delete(a.terminalJobs, jobID)
+		a.terminalMu.Unlock()
+		runtime.EventsEmit(a.ctx, "environmentos:command:complete", map[string]any{
+			"jobId":     jobID,
+			"exitCode":  exitCode,
+			"error":     errorText,
+			"cancelled": cancelled,
+		})
+	}()
+	return jobID, nil
+}
+
+func (a *App) StopCommand(jobID string) bool {
+	a.terminalMu.Lock()
+	cancelJob, exists := a.terminalJobs[jobID]
+	a.terminalMu.Unlock()
+	if !exists {
+		return false
+	}
+	cancelJob()
+	return true
 }

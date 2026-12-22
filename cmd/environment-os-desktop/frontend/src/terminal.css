@@ -1,0 +1,482 @@
+.envos-terminal-launcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 20px);
+  margin: 18px 10px 8px;
+  padding: 10px 11px;
+  border: 1px solid rgba(68,104,79,.2);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(31,50,38,.96), rgba(24,37,29,.98));
+  color: #edf5ef;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(20,43,27,.1);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.envos-terminal-launcher:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(20,43,27,.16); }
+.envos-terminal-launcher-glyph {
+  display: grid;
+  width: 35px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(145,205,159,.19);
+  border-radius: 8px;
+  background: rgba(118,190,135,.1);
+  color: #a4dfb2;
+  font: 750 14px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.envos-terminal-launcher strong { display: block; font-size: 10px; font-weight: 700; }
+.envos-terminal-launcher small { display: block; margin-top: 3px; color: #a5b8aa; font-size: 8px; }
+.envos-terminal-launcher kbd { margin-left: auto; color: #9eb1a3; font: 9px ui-monospace, monospace; }
+.envos-terminal-overlay {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 38px);
+  background: rgba(12,20,15,.62);
+  backdrop-filter: blur(14px);
+}
+.envos-terminal-overlay[hidden] { display: none !important; }
+.envos-terminal-window {
+  display: flex;
+  width: min(1220px, 100%);
+  height: min(810px, 100%);
+  min-height: 420px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(165,194,171,.18);
+  border-radius: 17px;
+  background: #101914;
+  color: #e4eee7;
+  box-shadow: 0 35px 100px rgba(0,0,0,.42);
+}
+.envos-terminal-topbar {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(173,204,180,.11);
+  background: #151f19;
+}
+.envos-terminal-brand, .envos-terminal-top-actions { display: flex; align-items: center; gap: 12px; }
+.envos-terminal-glyph {
+  display: grid;
+  width: 39px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(128,203,147,.22);
+  border-radius: 9px;
+  background: rgba(77,153,96,.1);
+  color: #a7dfb4;
+  font: 750 14px ui-monospace, monospace;
+}
+.envos-terminal-brand strong { display: block; font-size: 12px; font-weight: 700; letter-spacing: -.01em; }
+.envos-terminal-brand small { display: block; margin-top: 4px; color: #82988a; font-size: 8px; letter-spacing: .14em; }
+.envos-terminal-status { color: #91b99b; font: 9px ui-monospace, monospace; letter-spacing: .1em; }
+.envos-terminal-status[data-state="running"] { color: #e5c57d; }
+.envos-terminal-status[data-state="error"] { color: #e58d83; }
+.envos-terminal-status[data-state="success"] { color: #8ed5a0; }
+.envos-terminal-close {
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(195,217,198,.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  color: #b4c6b9;
+  font-size: 19px;
+  cursor: pointer;
+}
+.envos-terminal-body { display: grid; flex: 1; min-height: 0; grid-template-columns: 246px minmax(0,1fr); }
+.envos-terminal-catalog {
+  min-height: 0;
+  overflow: auto;
+  padding: 17px 12px;
+  border-right: 1px solid rgba(173,204,180,.1);
+  background: #131d17;
+}
+.envos-term-catalog-heading { padding: 0 8px 11px; color: #768d7d; font: 750 8px ui-monospace, monospace; letter-spacing: .17em; }
+.envos-term-catalog-item {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 9px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #d9e8dc;
+  text-align: left;
+  cursor: pointer;
+}
+.envos-term-catalog-item:hover { border-color: rgba(111,177,128,.17); background: rgba(93,154,108,.07); }
+.envos-term-catalog-item strong { color: #a8d7b3; font: 650 10px ui-monospace, monospace; }
+.envos-term-catalog-item small { color: #87978c; font-size: 9px; line-height: 1.4; }
+.envos-terminal-main { display: flex; min-width: 0; min-height: 0; flex-direction: column; padding: 20px 22px 13px; }
+.envos-terminal-intro { padding: 1px 0 15px; border-bottom: 1px solid rgba(173,204,180,.1); }
+.envos-terminal-eyebrow { color: #7da78a; font: 750 8px ui-monospace, monospace; letter-spacing: .16em; }
+.envos-terminal-intro p { margin: 8px 0 7px; color: #c8d7cc; font-size: 11px; line-height: 1.6; }
+.envos-terminal-intro small { color: #82958a; font-size: 9px; }
+.envos-terminal-intro kbd, .envos-terminal-run kbd { padding: 2px 4px; border: 1px solid rgba(181,210,188,.16); border-radius: 4px; color: #adc8b3; font: 8px ui-monospace, monospace; }
+.envos-terminal-output {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 2px 18px;
+  scrollbar-color: #3d5b47 transparent;
+  scrollbar-width: thin;
+}
+.envos-term-line {
+  margin: 0;
+  padding: 3px 0;
+  color: #c9d9cd;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 10px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.envos-term-line.is-system { color: #91c69e; }
+.envos-term-line.is-muted { color: #778b7d; }
+.envos-term-line.is-input { margin: 9px 0 5px; color: #e3eade; }
+.envos-term-line.is-input::first-letter { color: #94d5a4; }
+.envos-term-line.is-error { color: #e69a8e; }
+.envos-terminal-prompt {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border: 1px solid rgba(116,180,132,.25);
+  border-radius: 10px;
+  background: #17231b;
+  box-shadow: 0 0 0 3px rgba(77,145,92,.035);
+}
+.envos-terminal-prompt-mark { flex: none; color: #9fd3aa; font: 750 10px ui-monospace, monospace; }
+.envos-terminal-prompt-mark i { color: #6b9e78; font-style: normal; }
+.envos-terminal-prompt textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 110px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #edf5ef;
+  font: 10px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.envos-terminal-prompt textarea::placeholder { color: #718477; }
+.envos-terminal-run, .envos-terminal-stop {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid rgba(122,190,139,.23);
+  border-radius: 7px;
+  background: rgba(85,159,103,.12);
+  color: #bce7c5;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.envos-terminal-stop { border-color: rgba(222,140,124,.25); background: rgba(164,75,61,.12); color: #eab1a5; }
+.envos-terminal-run:hover { background: rgba(85,159,103,.2); }
+.envos-terminal-footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 11px; color: #687c6e; font: 8px ui-monospace, monospace; letter-spacing: .04em; }
+body.envos-terminal-open { overflow: hidden; }
+@media(max-width:760px) {
+  .envos-terminal-overlay { padding: 7px; }
+  .envos-terminal-window { height: 96vh; min-height: 0; border-radius: 12px; }
+  .envos-terminal-body { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+  .envos-terminal-catalog { display: flex; gap: 5px; max-height: 104px; padding: 8px; border-right: 0; border-bottom: 1px solid rgba(173,204,180,.1); }
+  .envos-term-catalog-heading { display: none; }
+  .envos-term-catalog-item { width: auto; min-width: 100px; flex: none; }
+  .envos-terminal-main { padding: 13px 11px 9px; }
+  .envos-terminal-topbar { min-height: 58px; padding: 0 12px; }
+  .envos-terminal-intro p { font-size: 10px; }
+  .envos-terminal-status { display: none; }
+}
+/* ENVOS_COMMAND_LIGHT_V2 */
+.envos-terminal-launcher {
+  display: grid;
+  flex: 0 0 39px;
+  align-self: flex-start;
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+  min-height: 39px;
+  place-items: center;
+  margin: 15px 8px 8px;
+  padding: 0;
+  border: 1px solid #d7e5d8;
+  border-radius: 12px;
+  background: #f0f6f0;
+  color: #315e3d;
+  box-shadow: 0 4px 13px rgba(30,63,39,.055);
+}
+
+.envos-terminal-launcher:hover {
+  transform: translateY(-1px);
+  border-color: #b9d2bc;
+  background: #e7f1e7;
+  box-shadow: 0 7px 18px rgba(30,63,39,.10);
+}
+
+.envos-terminal-launcher-glyph {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #315e3d;
+  font: 800 13px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+
+.envos-terminal-overlay {
+  background: rgba(25,39,29,.34);
+  backdrop-filter: blur(18px);
+}
+
+.envos-terminal-window {
+  width: min(1260px,100%);
+  height: min(830px,92vh);
+  border: 1px solid #dbe5dc;
+  border-radius: 18px;
+  background: #f8faf7;
+  color: #1e2b22;
+  box-shadow: 0 32px 100px rgba(22,39,27,.24);
+}
+
+.envos-terminal-topbar {
+  min-height: 68px;
+  padding: 0 21px;
+  border-bottom: 1px solid #e2e9e1;
+  background: #fff;
+}
+
+.envos-terminal-glyph {
+  border-color: #d9e7da;
+  border-radius: 11px;
+  background: #edf5ed;
+  color: #315e3d;
+}
+
+.envos-terminal-brand strong {
+  color: #1d2a21;
+  font-size: 13px;
+}
+
+.envos-terminal-brand small {
+  color: #708075;
+}
+
+.envos-terminal-status {
+  color: #39754b;
+}
+
+.envos-terminal-status[data-state="running"] {
+  color: #98723b;
+}
+
+.envos-terminal-status[data-state="error"] {
+  color: #b24d45;
+}
+
+.envos-terminal-status[data-state="success"] {
+  color: #39754b;
+}
+
+.envos-terminal-close {
+  border-color: #e2e9e1;
+  background: #f7faf6;
+  color: #536257;
+}
+
+.envos-terminal-close:hover {
+  border-color: #cbdacb;
+  background: #edf4ed;
+  color: #1d2a21;
+}
+
+.envos-terminal-body {
+  background: #f8faf7;
+}
+
+.envos-terminal-catalog {
+  border-right: 1px solid #e2e9e1;
+  background: #f1f5f0;
+}
+
+.envos-term-catalog-heading {
+  color: #78867b;
+}
+
+.envos-term-catalog-item {
+  border-color: transparent;
+  color: #35463a;
+}
+
+.envos-term-catalog-item:hover {
+  border-color: #dce8dc;
+  background: #fff;
+}
+
+.envos-term-catalog-item strong {
+  color: #326844;
+}
+
+.envos-term-catalog-item small {
+  color: #77857a;
+}
+
+.envos-terminal-main {
+  background: #f8faf7;
+}
+
+.envos-terminal-intro {
+  border-bottom-color: #e2e9e1;
+}
+
+.envos-terminal-eyebrow {
+  color: #4e8059;
+}
+
+.envos-terminal-intro p {
+  color: #46564b;
+}
+
+.envos-terminal-intro small {
+  color: #78867c;
+}
+
+.envos-terminal-intro kbd,
+.envos-terminal-run kbd {
+  border-color: #dce6dc;
+  color: #536b59;
+}
+
+.envos-terminal-output {
+  margin: 14px 0;
+  padding: 15px 15px 18px;
+  border: 1px solid #e5ebe4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(31,55,37,.025);
+  scrollbar-color: #c5d1c5 transparent;
+}
+
+.envos-term-line {
+  color: #3e4d42;
+  font-size: 11px;
+}
+
+.envos-term-line.is-system {
+  color: #39734a;
+}
+
+.envos-term-line.is-muted {
+  color: #829087;
+}
+
+.envos-term-line.is-input {
+  color: #273b2c;
+}
+
+.envos-term-line.is-error {
+  color: #b64e46;
+}
+
+.envos-terminal-prompt {
+  border-color: #d5e4d6;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(61,117,80,.045);
+}
+
+.envos-terminal-prompt:focus-within {
+  border-color: #98bd9f;
+  box-shadow: 0 0 0 3px rgba(61,117,80,.10);
+}
+
+.envos-terminal-prompt-mark {
+  color: #39734a;
+}
+
+.envos-terminal-prompt-mark i {
+  color: #719c78;
+}
+
+.envos-terminal-prompt textarea {
+  color: #1e2b22;
+}
+
+.envos-terminal-prompt textarea::placeholder {
+  color: #96a399;
+}
+
+.envos-terminal-run,
+.envos-terminal-stop {
+  border-color: #d1e2d2;
+  background: #edf5ed;
+  color: #315f3d;
+}
+
+.envos-terminal-stop {
+  border-color: #efd9d5;
+  background: #fbf0ee;
+  color: #a84d45;
+}
+
+.envos-terminal-run:hover {
+  background: #e1eee2;
+}
+
+.envos-terminal-footer {
+  color: #849187;
+}
+
+@media (max-width: 850px) {
+  .envos-terminal-launcher {
+    flex-basis: 37px;
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    min-height: 37px;
+    margin: 8px 5px;
+  }
+}
+
+@media (max-width: 580px) {
+  .envos-terminal-window {
+    height: 96vh;
+    border-radius: 13px;
+  }
+
+  .envos-terminal-output {
+    margin: 9px 0;
+    padding: 11px;
+  }
+
+  .envos-terminal-footer {
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+}
+/* ENVOS_TERMINAL_RUN_ICON_V1 */
+.envos-terminal-run {
+  justify-content: center;
+  min-width: 66px;
+  min-height: 32px;
+  gap: 6px;
+}
+
+.envos-terminal-run > svg {
+  display: block;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}

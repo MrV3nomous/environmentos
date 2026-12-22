@@ -28,12 +28,20 @@
       </button>
     </div>
 
-    <div class="project-select">
-      <span class="project-indicator"></span>
-      <select id="project-select" aria-label="Select project">
-        <option>Loading projects...</option>
-      </select>
-    </div>
+    <button
+      class="sidebar-current-project"
+      id="sidebar-project-trigger"
+      type="button"
+      data-env-project-picker
+      aria-expanded="false"
+      aria-controls="environment-project-menu"
+      aria-label="Switch project"
+      title="No project selected">
+      <span id="sidebar-project-context">No project selected</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m7 10 5 5 5-5"/>
+      </svg>
+    </button>
 
     <nav id="nav" class="primary-nav" aria-label="Main navigation">
       <div class="nav-group">
@@ -141,6 +149,16 @@
           </svg>
           Reconcile
         </button>
+        <button
+          class="envos-project-picker-button"
+          type="button"
+          data-env-project-picker
+          aria-expanded="false"
+          aria-controls="environment-project-menu"
+          aria-label="Discover or switch projects"
+          title="Switch project">
+          <img src="./assets/environmentos-leaf-transparent.png" alt="">
+        </button>
       </div>
     </header>
 
@@ -157,13 +175,7 @@
     <div id="project-switcher" class="project-switcher" hidden></div>
   </div>
 
-  <button class="leaf-discovery" id="leaf-discover" type="button" aria-label="Discover and select a project">
-    <span class="leaf-halo">
-      <img class="hero-leaf" src="./assets/environmentos-leaf-transparent.png" alt="">
-    </span>
-    <span class="leaf-caption" id="leaf-caption">DISCOVER PROJECTS</span>
-    <span class="leaf-subcaption">Your environment starts here</span>
-  </button>
+
 </div>
 <div class="project-profile-grid" id="project-profile-grid" hidden>
   <article class="panel project-identity-card">
